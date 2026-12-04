@@ -139,7 +139,7 @@ def main(work, out, date, batch=None):
     today = datetime.datetime.strptime(date, '%d/%m/%Y').date()
     rows = json.load(open(os.path.join(work, 'final_all.json'), encoding='utf8'))
     nb = len({b for r in rows for b in r[12].split('، ')})
-    meta = {"updated": date, "source": f"الوجبات المنجزة ({nb} وجبات)"}
+    meta = {"updated": date, "source": f"الوجبات المنجزة ({nb} {'وجبات' if nb <= 10 else 'وجبة'})"}
     w = lambda n, t: open(os.path.join(out, n), 'w', encoding='utf8').write(t)  # noqa: E731
     w('admin.html', admin_page(rows, meta))
     w('public.html', public_page(rows, '', NOTICE_ALL, today, 'مستحقي العلاوات - فرع توزيع كهرباء الصدر'))

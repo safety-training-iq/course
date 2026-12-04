@@ -114,6 +114,9 @@ def main(work, B, date, out_results, out_filtered):
                 covered.add(kk)
                 if kk in kB and kB[kk] and x['date'] and kB[kk] != x['date']:
                     cf.append(f"العلاوة {kk[0]}←{kk[1]}: {kB[kk]} في {B} و{x['date']} في {o['batch']}")
+                elif kk in kB and e['norm'][5] and o['norm'][5] and e['norm'][5] != o['norm'][5]:
+                    # same allowance step under another grade means another salary: not a plain duplicate
+                    cf.append(f"العلاوة {kk[0]}←{kk[1]}: الدرجة {e['norm'][5]} في {B} و{o['norm'][5]} في {o['batch']} (الراتب مختلف)")
         inside = [o for o in others if o['batch'] == B]
         typ = INSIDE if inside else CONF if cf else SAME if set(kB) <= covered else MORE
         TYPES[id(e)] = typ
